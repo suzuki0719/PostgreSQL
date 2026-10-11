@@ -4,6 +4,7 @@ drop function if exists double_salary;
 drop function if exists f;
 drop function if exists p;
 drop function if exists hello;
+drop function if exists func_hello;
 drop function if exists f_複合型;
 
 drop table if exists tbl_world;
@@ -28,3 +29,6 @@ create sequence seq_hello start with 1;
 drop sequence if exists seq_world;
 create sequence seq_world;
 
+
+
+select * from tbl_companies;
