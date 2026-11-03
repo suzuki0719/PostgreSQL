@@ -29,6 +29,7 @@ create sequence seq_hello start with 1;
 drop sequence if exists seq_world;
 create sequence seq_world;
 
+--ALTER TABLE regex_practice ADD COLUMN FLAG text;
+--update regex_practice set FLAG=' ';
+select * from regex_practice;
 
-
-select * from tbl_companies;
