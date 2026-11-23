@@ -24,10 +24,16 @@ select id,username,array_agg(m.val[1])
 from hello,LATERAL regexp_matches(username,'\d+','g') as m(val)
 where id=1010
 group by id,username;
-*/
 select id,username,a.v[1]
 from hello,LATERAL regexp_matches(username,'\d+','g') as a(v)
 where id=1010
+*/
+
+
+select id,username,a.v
+from hello h
+cross join lateral (select regexp_matches(username,'\d+','g') as r from hello h2 where h2.id=h.id order by r desc limit 1) as a(v)
+where id=1010;
 
 
 

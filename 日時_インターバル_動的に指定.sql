@@ -11,4 +11,5 @@ cycle;
 select 'epoch'::date + concat(5::text,' day')::interval;
 select CURRENT_DATE + (5 * interval '1 day');
 select CURRENT_DATE + make_interval(days=>5);
+select CURRENT_DATE + make_interval(days=>3,months=>2);
 
