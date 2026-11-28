@@ -24,45 +24,26 @@ drop type if exists type_hello;
 drop sequence if exists seq_範囲テスト;
 create sequence seq_範囲テスト;
 
+drop table if exists "select";
 drop sequence if exists seq_hello;
 create sequence seq_hello start with 1;
 
 drop sequence if exists seq_world;
 create sequence seq_world;
 
-
-CREATE TABLE tbl_hello (
-    id SERIAL PRIMARY KEY,
-    order_code VARCHAR(20),
-    user_email VARCHAR(50),
-    raw_message TEXT
-);
-
-INSERT INTO tbl_hello (order_code, user_email, raw_message) VALUES
-('"hell"_ world','aaa','bbb'),
-('ORD-202611-001', 'tanaka.taro@example.com', '[INFO] UserID:1042 logged in'),
-('ORD-202611-002', 'suzuki_hanako@test.co.jp', '[WARN] UserID:889 retry connection'),
-('ORD-202612-015', 'sato-ken@example.com', '[ERROR] UserID:5012 failed payment');
-
-
 do $$
 declare
-    sql text;
+    id text;
+    s  text;
+    r  record;
 begin
+    id :='1';
+    id :='1 or 1=1 --';
+    id :='1';
+    s := 'select id,username from regex_practice where id=' || id || ' and username=''user_125''';
+    --s := 'select id,username from regex_practice where id=1 or 1=1';
+    for r in EXECUTE s loop
+        raise info '%',r;
+    end loop;
 
-
-    /*
-    EXECUTE select order_code from tbl_hello
-    INTO ss
-    USING code;
-    */
-
-    /*
-    execute
-    select order_code from tbl_hello
-    into s
-    where order_code = $1
-    using code; 
-    */
-
-end;$$ LANGUAGE plpgsql;
+end; $$ LANGUAGE plpgsql;
